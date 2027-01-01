@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iochunter</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#extract"><span>ioc</span>hunter</a>
+  <nav aria-label="Main">
+    <a href="#extract">Extract</a>
+    <a href="#scan">Scan files</a>
+    <a href="#lookup">Look up</a>
+    <a href="#feeds">Feeds</a>
+  </nav>
+  <p id="known" class="quiet"></p>
+</header>
+
+<main>
+  <section id="extract" hidden>
+    <h1>Extract indicators from text</h1>
+    <p class="lead">Paste a report, an email or a log. Defanged forms such as hxxp://evil[.]com are understood.</p>
+    <div class="split">
+      <div>
+        <form id="extract-form">
+          <label for="text" class="sr">Text to search</label>
+          <textarea id="text" spellcheck="false" placeholder="Paste text here"></textarea>
+          <div class="bar"><button class="main">Extract</button></div>
+        </form>
+        <div id="marked" hidden>
+          <div class="doc" id="doc" tabindex="0" aria-label="Your text with indicators highlighted"></div>
+          <div class="bar"><button id="edit" type="button">Edit text</button><span id="shortened" class="quiet" hidden>Showing the first 200,000 characters. The list covers all of it.</span></div>
+        </div>
+      </div>
+      <div id="found" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="scan" hidden>
+    <h1>Scan files for known indicators</h1>
+    <p class="lead">Each file's hash and text are checked against your feeds and your list. Files stay on this computer and are not kept.</p>
+    <div id="drop">
+      <label class="button main" for="files">Choose files</label>
+      <input type="file" id="files" class="sr" multiple>
+      <span>or drop them here, up to 100 MB each</span>
+    </div>
+    <div id="scans" aria-live="polite"></div>
+  </section>
+
+  <section id="lookup" hidden>
+    <h1>Look up an indicator</h1>
+    <p class="lead">Checks your feeds first, then asks each service you have a key for. Those services will see what you look up.</p>
+    <form id="lookup-form" class="inline">
+      <label for="value" class="sr">IP, domain, URL or file hash</label>
+      <input id="value" autocomplete="off" spellcheck="false" placeholder="IP, domain, URL or file hash">
+      <button class="main">Look up</button>
+    </form>
+    <div id="lookup-result" aria-live="polite"></div>
+    <h2>Services</h2>
+    <ul id="providers" class="rows"></ul>
+  </section>
+
+  <section id="feeds" hidden>
+    <h1>Threat feeds</h1>
+    <p class="lead">Public lists of malicious indicators. They refresh on their own while iochunter is running.</p>
+    <div class="bar"><button class="main" id="update-all" type="button">Update all</button></div>
+    <ul id="feed-list" class="rows"></ul>
+    <h2>My list</h2>
+    <p class="lead">Your own indicators, matched just like a feed.</p>
+    <form id="list-form">
+      <label for="list-values">Indicators, one per line</label>
+      <textarea id="list-values" class="short" spellcheck="false"></textarea>
+      <label for="list-note">Note (optional)</label>
+      <div class="inline"><input id="list-note" maxlength="200" autocomplete="off"><button>Add to my list</button></div>
+    </form>
+    <ul id="my-list" class="rows"></ul>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

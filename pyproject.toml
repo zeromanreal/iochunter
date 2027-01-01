@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iochunter"
+version = "0.1.0"
+description = "Find, match and look up indicators of compromise in a local web app"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["flask>=3.0", "requests>=2.31", "waitress>=3.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+iochunter = "iochunter.__main__:main"
+
+[tool.setuptools]
+packages = ["iochunter", "iochunter.data", "iochunter.static", "iochunter.static.fonts"]
+
+[tool.setuptools.package-data]
+"*" = ["*.txt", "*.html", "*.css", "*.js", "*.svg", "*.woff2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
