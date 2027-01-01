@@ -13,6 +13,8 @@ function el(tag, props = {}, ...children) {
 }
 
 async function api(method, path, body) {
+  // On GitHub Pages there is no server, and site/browser.js answers instead.
+  if (typeof Browser !== "undefined") return Browser.api(method, path, body);
   const options = { method, headers: { "X-IOCHunter": "1" } };
   if (body instanceof Blob) options.body = body;
   else if (body) {
@@ -239,7 +241,7 @@ $("lookup-form").onsubmit = (event) => {
     try {
       const r = await api("POST", "lookup", { value: $("value").value });
       const rows = r.results.map((p) => el("li", {},
-        el("h3", {}, p.provider, p.error ? null : el("span", { className: "v-" + p.verdict }, VERDICTS[p.verdict])),
+        el("h3", {}, p.provider, p.verdict ? el("span", { className: "v-" + p.verdict }, VERDICTS[p.verdict]) : null),
         el("div", { className: p.error ? "bad" : "" }, p.error || p.summary),
         p.details && p.details.length ? el("div", { className: "note" }, p.details.join(", ")) : null,
         p.link ? el("div", {}, el("a", { href: p.link, target: "_blank", rel: "noreferrer" }, `Open in ${p.provider}`)) : null));
